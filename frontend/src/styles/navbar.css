@@ -1,0 +1,177 @@
+/* ==========================================================================
+   Torque Flow v2 — navbar. Solid bar above the hero, screenshot style:
+   condensed brand left, tracked links center, access link right.
+   ========================================================================== */
+
+.tf-nav-shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+}
+
+.tf-nav {
+  height: var(--nav-h);
+  padding: 0 var(--space-2xl);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.tf-nav__brand {
+  justify-self: start;
+  font-family: var(--brand);
+  font-weight: 500;
+  font-size: 32px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg-light);
+  line-height: 1;
+}
+
+.tf-nav__links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+}
+
+.tf-nav__link {
+  position: relative;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg-light-mu);
+  padding: 8px 2px;
+  transition: color 200ms ease;
+  white-space: nowrap;
+}
+.tf-nav__link:hover { color: var(--fg-light); }
+.tf-nav__link.is-active { color: var(--fg-light); }
+
+/* The single travelling indicator. Positioned by Navbar.js from the hovered
+   or active link's layout; opacity 0 until the first measure. */
+.tf-nav__bar {
+  position: absolute;
+  bottom: 1px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: left 250ms ease, width 250ms ease, opacity 200ms ease;
+}
+
+.tf-nav__access {
+  justify-self: end;
+  color: var(--fg-light);
+}
+
+.tf-nav__logout { justify-self: end; }
+
+/* Client access dropdown: opens on hover and on keyboard focus, closes on
+   leave. Pure CSS so it works with no JS state to drift out of sync. */
+.tf-nav__menu { position: relative; justify-self: end; }
+
+/* Nav buttons must render exactly like nav links — no native button face. */
+button.tf-nav__link {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  font: inherit;
+}
+
+.tf-nav__dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 240px;
+  background: var(--paper);
+  border: 1px solid var(--line-light);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(15, 18, 22, .14);
+  padding: var(--space-sm);
+  display: grid;
+  gap: 2px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
+}
+.tf-nav__menu:hover .tf-nav__dropdown,
+.tf-nav__menu:focus-within .tf-nav__dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.tf-nav__drop-link {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fg-light);
+}
+.tf-nav__drop-link span {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--fg-light-mu);
+}
+.tf-nav__drop-link:hover { background: var(--paper-2); }
+
+/* Inert dropdown rows: visible list, no destination yet. */
+.tf-nav__drop-static {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--fg-light-mu);
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .tf-nav {
+    grid-template-columns: 1fr auto;
+    height: auto;
+    min-height: var(--nav-h);
+    padding: var(--space-sm) var(--space-lg);
+    row-gap: var(--space-sm);
+  }
+  .tf-nav__brand { font-size: 22px; }
+  .tf-nav__links {
+    grid-column: 1 / -1;
+    order: 3;
+    gap: var(--space-lg);
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .tf-nav__link { letter-spacing: .22em; }
+  /* Inline the access links; a floating card has no anchor in the stack. */
+  .tf-nav__menu { grid-column: 1 / -1; order: 4; }
+  .tf-nav__menu > button { display: none; }
+  .tf-nav__dropdown {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-lg);
+  }
+  .tf-nav__drop-link { padding: 4px 0; }
+  .tf-nav__drop-link span { display: none; }
+}

@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Torque Flow v2 — design tokens. Single source of truth.
+   Light-first premium system. Nothing outside this file carries a raw value.
+   ========================================================================== */
+
+/* Self-hosted variable type (public/fonts). Same faces the brand was drawn
+   with, served from origin so shields/ad-blockers can't swap in fallbacks. */
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/oswald-var.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-var.woff2') format('woff2');
+}
+
+:root {
+  /* Ground */
+  --paper:       #FFFFFF;
+  --paper-2:     #F3F4F6;
+  --ink:         #0F1216;
+  --ink-2:       #1B2027;
+
+  /* Text */
+  --fg-light:    #0F1216;
+  --fg-light-mu: #56616C;
+  --fg-dark:     #F5F7F9;
+  --fg-dark-mu:  #C3CAD2;
+
+  /* Accent — steel blue family, kept from the brand */
+  --accent:      #6E8CA6;
+  --accent-on:   #0B0E12;
+  --accent-lift: #9FBBD1;
+  --accent-ink:  #3F5A73;
+
+  /* Lines */
+  --line-light:  #DFE3E7;
+  --line-dark:   #28303A;
+
+  /* Semantic */
+  --danger:      #B3382F;
+  --ok:          #15803D;
+  --hold:        #92400E;
+
+  /* Type */
+  --brand:   'Oswald', 'Arial Narrow', sans-serif;
+  --display: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Shape */
+  --radius-pill: 999px;
+  --radius-xl:   24px;
+  --radius-lg:   12px;
+  --radius-md:   10px;
+  --radius-sm:   8px;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  --maxw: 1180px;
+  --maxw-wide: 1600px;
+  --nav-h: 80px;
+}

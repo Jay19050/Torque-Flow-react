@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Torque Flow v2 — footer. Flat near-black band, plain Inter type:
+   muted headings, white links. Four columns plus a legal strip.
+   ========================================================================== */
+
+.tf-footer {
+  background: var(--ink);
+  color: var(--fg-dark);
+}
+
+.tf-footer__grid {
+  max-width: var(--maxw-wide);
+  margin: 0 auto;
+  padding: var(--space-3xl) var(--space-lg);
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.4fr 1fr;
+  gap: var(--space-2xl);
+}
+
+.tf-footer__col { display: grid; gap: var(--space-lg); align-content: start; }
+
+.tf-footer__brand {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--fg-dark);
+}
+
+.tf-footer__small {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--fg-dark-mu);
+}
+
+.tf-footer__heading {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--fg-dark-mu);
+}
+
+.tf-footer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-md);
+}
+
+.tf-footer__link {
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  color: var(--fg-dark);
+  transition: color 200ms ease;
+}
+a.tf-footer__link:hover { color: var(--accent-lift); }
+.tf-footer__link--static { cursor: default; }
+
+.tf-footer__legal {
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  max-width: var(--maxw-wide);
+  margin: 0 auto;
+  padding: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--fg-dark-mu);
+}
+
+.tf-footer__founders { color: var(--fg-dark); font-weight: 500; }
+.tf-footer__founders span { color: var(--fg-dark-mu); margin: 0 var(--space-xs); }
+
+@media (max-width: 900px) {
+  .tf-footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+  .tf-footer__grid { grid-template-columns: minmax(0, 1fr); }
+  .tf-footer__legal { justify-content: center; text-align: center; }
+}

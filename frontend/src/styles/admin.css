@@ -1,0 +1,306 @@
+/* ==========================================================================
+   Torque Flow v2 — admin furniture. Page heads, tables, pills, dialogs,
+   toasts, reports, charts. Light grounds throughout; class names mirror
+   the v1 admin so ported pages keep working verbatim.
+   ========================================================================== */
+
+/* --- Sections, heads, stacks -------------------------------------------- */
+
+.tf-section { background: var(--paper); color: var(--fg-light); padding: var(--space-3xl) 0; }
+.tf-section__inner { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--space-lg); }
+
+.tf-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--fg-light-mu);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.tf-eyebrow::before { content: ""; width: 6px; height: 6px; flex: none; background: var(--accent-ink); }
+
+.tf-page-head { display: grid; gap: var(--space-md); justify-items: start; }
+.tf-page-head__title {
+  font-weight: 700;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.02;
+  letter-spacing: -.025em;
+  color: var(--fg-light);
+  text-wrap: balance;
+}
+.tf-page-head__lede { font-size: 15px; line-height: 1.65; color: var(--fg-light-mu); max-width: 62ch; }
+
+.tf-stack { display: grid; gap: var(--space-lg); }
+.tf-stack--tight { display: grid; gap: var(--space-md); }
+
+.tf-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.tf-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
+  gap: var(--space-lg);
+  align-items: end;
+}
+.tf-filters .tf-field { margin-bottom: 0; }
+
+.tf-report__heading {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -.015em;
+  color: var(--fg-light);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--line-light);
+}
+
+/* --- Buttons (admin set; same variant names as v1) ----------------------- */
+
+.tf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 12px 22px;
+  cursor: pointer;
+  background: transparent;
+  color: var(--fg-light);
+  transition: background 200ms ease, color 200ms ease, border-color 200ms ease, transform 200ms ease;
+}
+.tf-btn--sm { padding: 8px 14px; font-size: 13px; }
+.tf-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.tf-btn--primary { background: var(--ink); color: var(--fg-dark); border-color: var(--ink); }
+.tf-btn--primary:hover:not(:disabled) { transform: translateY(-2px); }
+.tf-btn--primary:active:not(:disabled) { transform: translateY(1px) scale(.98); }
+
+.tf-btn--ghost-dark { border-color: var(--line-light); color: var(--fg-light); }
+.tf-btn--ghost-dark:hover:not(:disabled) { border-color: var(--fg-light); }
+
+.tf-btn--ghost-light { border-color: var(--line-light); color: var(--fg-light); }
+.tf-btn--ghost-light:hover:not(:disabled) { border-color: var(--fg-light); }
+
+.tf-btn--danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+.tf-btn--danger:hover:not(:disabled) { background: var(--danger); color: var(--paper); }
+
+.tf-btn--danger-light {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--danger) 10%, var(--paper));
+  color: var(--danger);
+}
+.tf-btn--danger-light:hover:not(:disabled) { background: var(--danger); color: var(--paper); }
+
+/* --- Tables -------------------------------------------------------------- */
+
+.tf-scroll-x { overflow-x: auto; }
+
+.tf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tf-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--fg-light-mu);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line-light);
+  white-space: nowrap;
+}
+.tf-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line-light);
+  color: var(--fg-light);
+  vertical-align: middle;
+}
+.tf-table tbody tr:last-child td { border-bottom: 0; }
+.tf-table .tf-td--num { font-variant-numeric: tabular-nums; }
+.tf-table .tf-td--name { font-weight: 600; }
+
+.tf-table-empty {
+  border: 1px dashed var(--line-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--fg-light-mu);
+  font-size: 14.5px;
+}
+
+.tf-row-actions { display: flex; gap: var(--space-sm); justify-content: flex-end; }
+
+/* --- Pills + sample badge ------------------------------------------------- */
+
+.tf-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+.tf-pill--active { background: color-mix(in srgb, var(--ok) 12%, var(--paper)); color: var(--ok); }
+.tf-pill--pending { background: color-mix(in srgb, var(--hold) 14%, var(--paper)); color: var(--hold); }
+.tf-pill--completed { background: color-mix(in srgb, var(--accent-ink) 12%, var(--paper)); color: var(--accent-ink); }
+.tf-pill--cancelled { background: color-mix(in srgb, var(--danger) 10%, var(--paper)); color: var(--danger); }
+
+.tf-sample-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--hold);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  white-space: nowrap;
+}
+
+/* --- Stats ---------------------------------------------------------------- */
+
+.tf-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--space-xl);
+}
+.tf-stat {
+  display: grid;
+  gap: var(--space-xs);
+  padding-left: var(--space-md);
+  border-left: 1px solid var(--line-light);
+}
+.tf-stat__value {
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-light);
+}
+.tf-stat__label {
+  font-size: 10.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--fg-light-mu);
+}
+
+/* --- Charts (hand-rolled SVG + CSS, no dependency) ------------------------- */
+
+.tf-bars__plot { display: grid; gap: var(--space-sm); }
+.tf-bar {
+  display: grid;
+  grid-template-columns: minmax(120px, 220px) 1fr auto;
+  gap: var(--space-md);
+  align-items: center;
+}
+.tf-bar__label { font-size: 13.5px; font-weight: 600; color: var(--fg-light); }
+.tf-bar__track {
+  display: block;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--paper-2);
+  overflow: hidden;
+}
+.tf-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--accent-ink);
+}
+.tf-bar__value { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--fg-light-mu); }
+
+.tf-trend__svg { width: 100%; height: auto; display: block; }
+.tf-trend__grid { stroke: var(--line-light); stroke-width: 1; }
+.tf-trend__area { fill: color-mix(in srgb, var(--accent-ink) 16%, var(--paper)); }
+.tf-trend__line { fill: none; stroke: var(--accent-ink); stroke-width: 2.5; stroke-linecap: round; }
+.tf-trend__point { fill: var(--paper); stroke: var(--accent-ink); stroke-width: 2; }
+.tf-trend__point--last { fill: var(--accent-ink); }
+.tf-trend__tick { fill: var(--fg-light-mu); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tf-trend__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--fg-light-mu);
+  padding-top: var(--space-sm);
+}
+
+/* --- Toasts ----------------------------------------------------------------- */
+
+.tf-toasts {
+  position: fixed;
+  right: var(--space-lg);
+  bottom: var(--space-lg);
+  z-index: 60;
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: end;
+  pointer-events: none;
+}
+.tf-toast {
+  background: var(--paper);
+  color: var(--fg-light);
+  border: 1px solid var(--line-light);
+  border-left: 3px solid var(--accent-ink);
+  border-radius: var(--radius-sm);
+  padding: 12px var(--space-md);
+  font-size: 13.5px;
+  max-width: 44ch;
+  box-shadow: 0 12px 28px rgba(15, 18, 22, .14);
+  animation: tf-toast-in 220ms ease;
+}
+.tf-toast--danger { border-left-color: var(--danger); }
+.tf-toast--ok { border-left-color: var(--ok); }
+
+@keyframes tf-toast-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* --- Confirm dialog ---------------------------------------------------------- */
+
+.tf-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(15, 18, 22, .45);
+  display: grid;
+  place-items: center;
+  padding: var(--space-lg);
+}
+
+.tf-dialog {
+  background: var(--paper);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  max-width: 460px;
+  width: 100%;
+  display: grid;
+  gap: var(--space-md);
+  box-shadow: 0 24px 48px rgba(15, 18, 22, .18);
+}
+
+.tf-dialog__title {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -.015em;
+  color: var(--fg-light);
+}
+.tf-dialog__message { font-size: 14px; line-height: 1.6; color: var(--fg-light-mu); }
+.tf-dialog__actions { display: flex; gap: var(--space-sm); justify-content: flex-end; }
