@@ -1,4 +1,4 @@
-# Torque Flow v2
+# Torque Flow 
 
 Fresh from-scratch rebuild. The v1 design is abandoned; only the API contract
 survives. See `frontend/README.md` for the client and `backend/README.md`
