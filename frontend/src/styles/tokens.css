@@ -59,6 +59,11 @@
   --radius-md:   10px;
   --radius-sm:   8px;
 
+  /* Atmospheric surfaces — used only for presentation, never state. */
+  --shadow-soft: 0 18px 42px rgba(15, 18, 22, .08);
+  --shadow-lift: 0 24px 52px rgba(15, 18, 22, .14);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+
   /* Spacing */
   --space-xs:  4px;
   --space-sm:  8px;

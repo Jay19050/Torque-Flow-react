@@ -14,10 +14,26 @@ const ADMIN_LINKS = [
   { to: '/admin_view_center', label: 'Service centres' },
 ];
 
+const CUSTOMER_LINKS = [
+  { to: '/cust_view_service_type', label: 'Book service' },
+  { to: '/cust_view_booking', label: 'My bookings' },
+];
+
+const CENTRE_LINKS = [
+  { to: '/center_view_new_booking', label: 'New bookings' },
+];
+
+const CENTRE_REPORTS = [
+  { to: '/center_view_all_booking_report', label: 'All bookings' },
+  { to: '/center_view_confirm_booking_report', label: 'Confirmed' },
+  { to: '/center_view_notconfirm_booking_report', label: 'Not confirmed' },
+  { to: '/Center_View_todays_Booking_Report', label: 'Today' },
+];
+
 const ADMIN_REPORTS = [
-  { to: '/service_report', label: 'Service report' },
-  { to: '/customer_report', label: 'Customer report' },
-  { to: '/booking_report', label: 'Booking report' },
+  { to: '/admin_view_center_detail_report', label: 'Service-centre details' },
+  { to: '/admin_view_customer_detail_report', label: 'Customer details' },
+  { to: '/admin_view_all_booking_report', label: 'All bookings' },
 ];
 
 const navClass = ({ isActive }) => `tf-nav__link${isActive ? ' is-active' : ''}`;
@@ -32,6 +48,9 @@ function Navbar() {
   const barRef = useRef(null);
   const [reportsOpen, setReportsOpen] = useState(false);
   const isAdmin = Boolean(localStorage.getItem('adminemail'));
+  const isCustomer = Boolean(localStorage.getItem('userid'));
+  const isCentre = Boolean(localStorage.getItem('centerid'));
+  const activeLinks = isAdmin ? ADMIN_LINKS : isCentre ? CENTRE_LINKS : isCustomer ? CUSTOMER_LINKS : LINKS;
 
   const moveBarTo = useCallback((el) => {
     const bar = barRef.current;
@@ -67,7 +86,7 @@ function Navbar() {
         <Link to="/" className="tf-nav__brand">Torque Flow</Link>
 
         <div className="tf-nav__links" ref={linksRef} onMouseLeave={settleOnActive}>
-          {(isAdmin ? ADMIN_LINKS : LINKS).map((l) => (
+          {activeLinks.map((l) => (
             <NavLink
               key={l.to}
               to={l.to}
@@ -78,7 +97,7 @@ function Navbar() {
               {l.label}
             </NavLink>
           ))}
-          {isAdmin ? (
+          {isAdmin || isCentre ? (
             <div
               className="tf-nav__menu tf-nav__menu--reports"
               onMouseEnter={() => setReportsOpen(true)}
@@ -93,8 +112,8 @@ function Navbar() {
                 Reports
               </button>
               <div className="tf-nav__dropdown">
-                {ADMIN_REPORTS.map((r) => (
-                  <span key={r.to} className="tf-nav__drop-static">{r.label}</span>
+                {(isAdmin ? ADMIN_REPORTS : CENTRE_REPORTS).map((report) => (
+                  <Link key={report.to} to={report.to} className="tf-nav__drop-link">{report.label}</Link>
                 ))}
               </div>
             </div>
@@ -102,7 +121,7 @@ function Navbar() {
           <span className="tf-nav__bar" ref={barRef} aria-hidden="true" />
         </div>
 
-        {isAdmin ? (
+        {isAdmin || isCustomer || isCentre ? (
           <button type="button" className="tf-nav__link tf-nav__logout" onClick={logout}>
             Logout
           </button>

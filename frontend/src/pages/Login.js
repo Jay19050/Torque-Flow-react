@@ -40,12 +40,14 @@ function Login() {
       ).json();
 
       if (res.user_name) {
-        navigate('/');
+        localStorage.setItem('userid', res.user_id);
+        navigate('/cust_view_service_type');
       } else if (res.admin_id) {
         localStorage.setItem('adminemail', email);
         navigate('/admin_view_type');
       } else if (res.center_name) {
-        setNotice({ tone: 'ok', text: 'Service centre signed in. A centre dashboard is not built yet.' });
+        localStorage.setItem('centerid', res.center_id);
+        navigate('/center_view_new_booking');
       } else {
         setNotice({ tone: 'error', text: res.message || 'Sign in failed.' });
       }

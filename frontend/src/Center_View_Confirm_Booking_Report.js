@@ -1,0 +1,3 @@
+import Section from './components/Section'; import Eyebrow from './components/Eyebrow'; import BookingTable from './components/BookingTable';
+function CenterViewConfirmBookingReport() { return <main><Section><div className="tf-page-head"><Eyebrow>Service centre</Eyebrow><h1 className="tf-page-head__title">Confirmed bookings</h1><p className="tf-page-head__lede">Appointments your centre has confirmed.</p></div></Section><Section tone="paper-2"><BookingTable endpoint="http://localhost:5000/fetch_center_wise_confirm_booking" centerId={localStorage.getItem('centerid')} emptyMessage="No confirmed bookings yet." /></Section></main>; }
+export default CenterViewConfirmBookingReport;

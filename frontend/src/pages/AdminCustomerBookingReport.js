@@ -1,0 +1,3 @@
+import { useParams } from 'react-router-dom'; import Section from '../components/Section'; import Eyebrow from '../components/Eyebrow'; import AdminBookingTable from '../components/AdminBookingTable';
+function AdminCustomerBookingReport() { const { cid } = useParams(); return <main><Section><div className="tf-page-head"><Eyebrow>Admin report</Eyebrow><h1 className="tf-page-head__title">Customer booking history</h1><p className="tf-page-head__lede">All service appointments booked by this customer.</p></div></Section><Section tone="paper-2"><AdminBookingTable endpoint={`http://localhost:5000/fetch_cust_wise_booking/${cid}`} emptyMessage="This customer has no bookings yet." /></Section></main>; }
+export default AdminCustomerBookingReport;

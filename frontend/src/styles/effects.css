@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Torque Flow v2 — CSS-native visual treatment.
+   A quiet technical grid and restrained steel-blue light keep the existing
+   industrial character while adding depth. No interaction or data behavior.
+   ========================================================================== */
+
+html { background: var(--paper-2); }
+#root { position: relative; isolation: isolate; }
+
+body {
+  background: var(--paper);
+}
+
+/* CSS-native adaptation of a rolling gradient-wave backdrop. It remains
+   behind the application and never intercepts input or affects layout. */
+.tf-gradient-waves {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 115% 44% at 50% 104%, color-mix(in srgb, var(--accent) 24%, transparent) 0 30%, transparent 57%),
+    radial-gradient(ellipse 112% 42% at 24% 114%, color-mix(in srgb, var(--accent-lift) 30%, transparent) 0 27%, transparent 59%),
+    radial-gradient(ellipse 95% 37% at 85% 102%, color-mix(in srgb, var(--accent-ink) 16%, transparent) 0 23%, transparent 56%);
+  filter: saturate(.86);
+  transform: translateZ(0);
+}
+
+.tf-gradient-waves::before,
+.tf-gradient-waves::after {
+  content: "";
+  position: absolute;
+  width: 145vw;
+  height: 32vh;
+  left: -22vw;
+  bottom: -17vh;
+  border-radius: 46% 54% 0 0 / 70% 78% 0 0;
+  background: linear-gradient(105deg, transparent 8%, color-mix(in srgb, var(--accent-lift) 17%, transparent) 38%, color-mix(in srgb, var(--accent) 21%, transparent) 59%, transparent 88%);
+  filter: blur(18px);
+  transform-origin: 52% 100%;
+  animation: tf-wave-drift 18s var(--ease-out) infinite alternate;
+}
+
+.tf-gradient-waves::after {
+  bottom: -21vh;
+  opacity: .72;
+  filter: blur(28px);
+  animation-duration: 25s;
+  animation-direction: alternate-reverse;
+}
+
+.tf-nav-shell {
+  border-bottom: 1px solid color-mix(in srgb, var(--line-light) 84%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--paper) 70%, transparent);
+}
+
+.tf-nav__brand { transition: color 180ms var(--ease-out), letter-spacing 180ms var(--ease-out); }
+.tf-nav__brand:hover { color: var(--accent-ink); letter-spacing: .11em; }
+
+.tf-section {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: color-mix(in srgb, var(--paper) 94%, transparent) !important;
+}
+
+.tf-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .42;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--line-light) 50%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--line-light) 50%, transparent) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent);
+}
+
+.tf-section__inner { position: relative; }
+
+.tf-page-head,
+.tf-services__head,
+.tf-process__head,
+.tf-about-head,
+.tf-contact-info__head {
+  animation: tf-rise-in 500ms var(--ease-out) both;
+}
+
+.tf-page-head__title,
+.tf-services__title,
+.tf-process__title,
+.tf-page-hero__title,
+.tf-about-head__title,
+.tf-contact-info__title {
+  text-shadow: 0 1px 0 var(--paper);
+}
+
+.tf-btn,
+.tf-btn-dark,
+.tf-services__more {
+  transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), background 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.tf-btn--primary:hover:not(:disabled),
+.tf-btn-dark:hover:not(:disabled),
+.tf-services__more:hover {
+  box-shadow: var(--shadow-soft);
+}
+
+.tf-service-card,
+.tf-result-card,
+.tf-form-panel,
+.tf-dialog {
+  transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms ease;
+}
+
+.tf-service-card:hover,
+.tf-result-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lift);
+}
+
+.tf-form-panel {
+  padding: clamp(20px, 4vw, 40px);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--paper) 94%, var(--accent-lift));
+  box-shadow: var(--shadow-soft);
+}
+
+.tf-table tbody tr { transition: background 160ms ease; }
+.tf-table tbody tr:hover { background: color-mix(in srgb, var(--accent-lift) 12%, var(--paper)); }
+.tf-table th { position: sticky; top: 0; background: var(--paper); }
+
+.tf-service-card__media,
+.tf-page-hero__media,
+.tf-process__media,
+.tf-feature,
+.tf-about-media,
+.tf-service-detail__image {
+  box-shadow: var(--shadow-soft);
+}
+
+.tf-footer { position: relative; overflow: hidden; }
+.tf-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--accent-ink) 34%, transparent), transparent 28rem);
+}
+.tf-footer__grid, .tf-footer__legal { position: relative; }
+
+@keyframes tf-rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tf-wave-drift {
+  from { transform: translate3d(-3vw, 2vh, 0) rotate(-2deg) scale(1.02); }
+  to { transform: translate3d(4vw, -2vh, 0) rotate(2deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

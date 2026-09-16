@@ -1,0 +1,3 @@
+import Section from '../components/Section'; import Eyebrow from '../components/Eyebrow'; import AdminBookingTable from '../components/AdminBookingTable';
+function AdminAllBookingReport() { return <main><Section><div className="tf-page-head"><Eyebrow>Admin report</Eyebrow><h1 className="tf-page-head__title">All service bookings</h1><p className="tf-page-head__lede">A complete operational view of every booking across Torque Flow.</p></div></Section><Section tone="paper-2"><AdminBookingTable endpoint="http://localhost:5000/fetch_all_booking" emptyMessage="No bookings found." includeCustomer /></Section></main>; }
+export default AdminAllBookingReport;

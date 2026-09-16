@@ -1,0 +1,3 @@
+import Section from './components/Section'; import Eyebrow from './components/Eyebrow'; import BookingTable from './components/BookingTable';
+function CenterViewNotconfirmBookingReport() { return <main><Section><div className="tf-page-head"><Eyebrow>Service centre</Eyebrow><h1 className="tf-page-head__title">Not confirmed</h1><p className="tf-page-head__lede">Requests your centre could not accept.</p></div></Section><Section tone="paper-2"><BookingTable endpoint="http://localhost:5000/fetch_center_wise_notconfirm_booking" centerId={localStorage.getItem('centerid')} emptyMessage="No declined bookings yet." /></Section></main>; }
+export default CenterViewNotconfirmBookingReport;

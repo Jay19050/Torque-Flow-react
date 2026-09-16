@@ -1,0 +1,3 @@
+import Section from './components/Section'; import Eyebrow from './components/Eyebrow'; import BookingTable from './components/BookingTable';
+function CenterViewAllBookingReport() { return <main><Section><div className="tf-page-head"><Eyebrow>Service centre</Eyebrow><h1 className="tf-page-head__title">All bookings</h1><p className="tf-page-head__lede">A complete record of your service centre’s appointments.</p></div></Section><Section tone="paper-2"><BookingTable endpoint="http://localhost:5000/fetch_center_wise_all_booking" centerId={localStorage.getItem('centerid')} /></Section></main>; }
+export default CenterViewAllBookingReport;

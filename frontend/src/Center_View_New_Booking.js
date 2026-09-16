@@ -1,0 +1,3 @@
+import Section from './components/Section'; import Eyebrow from './components/Eyebrow'; import BookingTable from './components/BookingTable';
+function CenterViewNewBooking() { return <main><Section><div className="tf-page-head"><Eyebrow>Service centre</Eyebrow><h1 className="tf-page-head__title">New bookings</h1><p className="tf-page-head__lede">Review incoming service requests and confirm the appointments you can accept.</p></div></Section><Section tone="paper-2"><BookingTable endpoint="http://localhost:5000/fetch_center_wise_booking" centerId={localStorage.getItem('centerid')} allowActions emptyMessage="No new bookings need your attention." /></Section></main>; }
+export default CenterViewNewBooking;

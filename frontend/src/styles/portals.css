@@ -1,0 +1,13 @@
+.tf-service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-lg); }
+.tf-service-card { display: grid; overflow: hidden; border: 1px solid var(--line-light); border-radius: var(--radius-lg); background: var(--paper); }
+.tf-service-card__image { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; background: var(--paper-2); }
+.tf-service-card__body { display: grid; gap: var(--space-md); padding: var(--space-lg); }
+.tf-service-card__title { color: var(--fg-light); font-size: 21px; font-weight: 700; letter-spacing: -.015em; }
+.tf-service-card__price { color: var(--fg-light-mu); font-size: 14px; font-variant-numeric: tabular-nums; }
+.tf-service-detail { display: grid; grid-template-columns: minmax(0, .9fr) minmax(280px, 1fr); gap: var(--space-3xl); align-items: start; }
+.tf-service-detail__image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); background: var(--paper-2); }
+.tf-service-detail__facts { display: grid; gap: var(--space-md); padding-bottom: var(--space-lg); border-bottom: 1px solid var(--line-light); }
+.tf-service-detail__fact-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-light-mu); }
+.tf-service-detail__fact-value { margin-top: var(--space-xs); color: var(--fg-light); font-size: 17px; line-height: 1.5; }
+.tf-portal-nav { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+@media (max-width: 720px) { .tf-service-detail { grid-template-columns: 1fr; gap: var(--space-xl); } }
