@@ -19,6 +19,7 @@ const Admin = require("./db/admin");
 const User = require("./db/user");
 const Center = require("./db/service_center");
 const Type = require("./db/type");
+const Booking = require("./db/booking");
 
 
 app.use(cors());
@@ -206,6 +207,88 @@ app.delete("/delete_center/:cid",async function(req,res){
 
 app.post("/update_service_center",async function(req,res){
     const result = await Center.updateOne({center_id: parseInt(req.body.cid)},{$set: {center_name: req.body.name,address: req.body.add, city: req.body.city,mobile_no: req.body.mno,email_id: req.body.email,pwd: req.body.pwd}});
+    res.send(result);
+})
+
+app.post("/user_book_service", async function (req, res) {
+    const result2 = await Booking.find()
+        .sort({ book_id: -1 })
+        .limit(1);
+
+    let bid = 0;
+
+    if (result2.length == 0) {
+        bid = 1;
+    }
+    else {
+        bid = parseInt(result2[0].book_id) + 1;
+    }
+
+    let ob1 = new Booking({
+        book_id: bid,
+        book_date: new Date(),
+        service_date: new Date(req.body.tdate),
+        type_id: parseInt(req.body.tid),
+        center_id: parseInt(req.body.cid),
+        user_id: parseInt(req.body.userid),
+        car_problem_description: req.body.problem,
+        price: Number(req.body.price),
+        book_status: 0
+    });
+
+    let result3 = await ob1.save();
+
+    console.log("Saved Booking:", result3);
+
+    res.send(result3);
+})
+
+app.get("/fetch_cust_wise_booking/:custid", async function (req, res) {
+    let result = await Booking.find({ user_id: parseInt(req.params.custid) });
+    res.send(result);
+})
+
+app.get("/fetch_all_user", async function (req, res) {
+    let result = await User.find();
+    res.send(result);
+})
+
+app.get("/fetch_all_booking", async function (req, res) {
+    let result = await Booking.find();
+    res.send(result);
+})
+
+app.get("/fetch_center_wise_booking/:centerid", async function (req, res) {
+    let result = await Booking.find({ center_id: parseInt(req.params.centerid), book_status: 0 });
+    res.send(result);
+})
+
+app.get("/fetch_center_wise_all_booking/:centerid", async function (req, res) {
+    let result = await Booking.find({ center_id: parseInt(req.params.centerid) });
+    res.send(result);
+})
+
+app.get("/fetch_center_wise_confirm_booking/:centerid", async function (req, res) {
+    let result = await Booking.find({ center_id: parseInt(req.params.centerid), book_status: 1 });
+    res.send(result);
+})
+
+app.get("/fetch_center_wise_notconfirm_booking/:centerid", async function (req, res) {
+    let result = await Booking.find({ center_id: parseInt(req.params.centerid), book_status: 2 });
+    res.send(result);
+})
+
+app.get("/fetch_center_wise_todays_booking/:centerid", async function (req, res) {
+    const start = new Date();
+    start.setHours(0, 0, 0, 0);
+    const end = new Date(start);
+    end.setDate(end.getDate() + 1);
+    let result = await Booking.find({ center_id: parseInt(req.params.centerid), service_date: { $gte: start, $lt: end } });
+    res.send(result);
+})
+
+app.post("/update_booking_status", async function (req, res) {
+    const result = await Booking.updateOne({ book_id: parseInt(req.body.bid) }, { $set: { book_status: parseInt(req.body.status) } });
     res.send(result);
 })
 
