@@ -36,6 +36,13 @@ function AdminViewType() {
     { key: 'description', header: 'Description' },
     { key: 'price', header: 'Price', variant: 'num', render: (r) => `₹${r.price}` },
     {
+      key: 'type_img',
+      header: 'Image',
+      render: (r) => r.type_img
+        ? <img src={`http://localhost:5000/type_img/${r.type_img}`} alt={r.service_type} style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '8px' }} />
+        : <span style={{ color: 'var(--fg-light-mu)' }}>No image</span>,
+    },
+    {
       key: 'actions',
       header: 'Actions',
       align: 'right',

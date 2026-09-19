@@ -1,0 +1,38 @@
+[{
+  "_id": {
+    "$oid": "6a85bc9bd9342bc5b21b07ea"
+  },
+  "center_id": 1,
+  "center_name": "Valsad",
+  "address": "Luhar Tekra",
+  "city": "Valsad",
+  "mobile_no": "9408663504",
+  "email_id": "valsad@torqueflow.com",
+  "pwd": "123456"
+},
+{
+  "_id": {
+    "$oid": "6a92dca85889c1c43c0ee9d9"
+  },
+  "center_id": 2,
+  "center_name": "Vapi",
+  "address": "R-Square Mall",
+  "city": "Vapi",
+  "mobile_no": "9873214560",
+  "email_id": "vapi@torqueflow.com",
+  "pwd": "123456",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a92dd6f5889c1c43c0ee9da"
+  },
+  "center_id": 3,
+  "center_name": "Surat",
+  "address": "Char Rasta",
+  "city": "Surat",
+  "mobile_no": "8745963210",
+  "email_id": "surat@torqueflow.com",
+  "pwd": "123456",
+  "__v": 0
+}]

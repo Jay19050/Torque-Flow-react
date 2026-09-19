@@ -1,0 +1,44 @@
+[{
+  "_id": {
+    "$oid": "6a93db8e741ffe1d40ef5894"
+  },
+  "type_id": 1,
+  "service_type": "Battery replacement",
+  "description": "A reliable battery is essential for starting your vehicle and powering its electrical systems.",
+  "price": "25000",
+  "type_img": "TI1789797577906.png",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a9cf307c5228494242ec74b"
+  },
+  "type_id": 2,
+  "service_type": "Overall car service",
+  "description": "Our overall car service is designed for drivers who want their vehicle thoroughly inspected and maintained.",
+  "price": "45000",
+  "type_img": "TI1789797589833.png",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a9cf31cc5228494242ec74c"
+  },
+  "type_id": 3,
+  "service_type": "Oil Change",
+  "description": "Our oil service includes draining the old engine oil, replacing it with the correct grade of fresh oil, and checking essential fluid levels.",
+  "price": "10000",
+  "type_img": "TI1789797601517.png",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a9cf332c5228494242ec74d"
+  },
+  "type_id": 4,
+  "service_type": "Car Service",
+  "description": "Our overall car service is designed for drivers who want their vehicle thoroughly inspected and maintained.",
+  "price": "15000",
+  "type_img": "TI1789797609334.png",
+  "__v": 0
+}]

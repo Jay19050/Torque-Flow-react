@@ -107,7 +107,8 @@ button.tf-nav__link {
   transition: opacity 200ms ease, transform 200ms ease, visibility 200ms;
 }
 .tf-nav__menu:hover .tf-nav__dropdown,
-.tf-nav__menu:focus-within .tf-nav__dropdown {
+.tf-nav__menu:focus-within .tf-nav__dropdown,
+.tf-nav__menu.is-open .tf-nav__dropdown {
   opacity: 1;
   visibility: visible;
   transform: none;

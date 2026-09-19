@@ -47,6 +47,7 @@ function Navbar() {
   const linksRef = useRef(null);
   const barRef = useRef(null);
   const [reportsOpen, setReportsOpen] = useState(false);
+  const [accessOpen, setAccessOpen] = useState(false);
   const isAdmin = Boolean(localStorage.getItem('adminemail'));
   const isCustomer = Boolean(localStorage.getItem('userid'));
   const isCentre = Boolean(localStorage.getItem('centerid'));
@@ -75,6 +76,17 @@ function Navbar() {
     return () => window.removeEventListener('resize', settleOnActive);
   }, [settleOnActive]);
 
+  useEffect(() => {
+    function closeDropdowns(e) {
+      if (!e.target.closest('.tf-nav__menu')) {
+        setReportsOpen(false);
+        setAccessOpen(false);
+      }
+    }
+    document.addEventListener('click', closeDropdowns);
+    return () => document.removeEventListener('click', closeDropdowns);
+  }, []);
+
   function logout() {
     localStorage.clear();
     navigate('/');
@@ -99,7 +111,7 @@ function Navbar() {
           ))}
           {isAdmin || isCentre ? (
             <div
-              className="tf-nav__menu tf-nav__menu--reports"
+              className={`tf-nav__menu tf-nav__menu--reports${reportsOpen ? ' is-open' : ''}`}
               onMouseEnter={() => setReportsOpen(true)}
               onMouseLeave={() => setReportsOpen(false)}
             >
@@ -113,7 +125,7 @@ function Navbar() {
               </button>
               <div className="tf-nav__dropdown">
                 {(isAdmin ? ADMIN_REPORTS : CENTRE_REPORTS).map((report) => (
-                  <Link key={report.to} to={report.to} className="tf-nav__drop-link">{report.label}</Link>
+                  <Link key={report.to} to={report.to} className="tf-nav__drop-link" onClick={() => setReportsOpen(false)}>{report.label}</Link>
                 ))}
               </div>
             </div>
@@ -126,16 +138,26 @@ function Navbar() {
             Logout
           </button>
         ) : (
-          <div className="tf-nav__menu">
-            <button type="button" className="tf-nav__link tf-nav__access" aria-haspopup="true">
+          <div
+            className={`tf-nav__menu${accessOpen ? ' is-open' : ''}`}
+            onMouseEnter={() => setAccessOpen(true)}
+            onMouseLeave={() => setAccessOpen(false)}
+          >
+            <button
+              type="button"
+              className="tf-nav__link tf-nav__access"
+              aria-haspopup="true"
+              aria-expanded={accessOpen}
+              onClick={() => setAccessOpen((o) => !o)}
+            >
               Client access
             </button>
             <div className="tf-nav__dropdown">
-              <Link to="/login" className="tf-nav__drop-link">
+              <Link to="/login" className="tf-nav__drop-link" onClick={() => setAccessOpen(false)}>
                 Login
                 <span>Welcome back</span>
               </Link>
-              <Link to="/registration" className="tf-nav__drop-link">
+              <Link to="/registration" className="tf-nav__drop-link" onClick={() => setAccessOpen(false)}>
                 Register
                 <span>Create an account</span>
               </Link>

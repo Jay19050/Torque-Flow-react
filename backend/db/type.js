@@ -4,7 +4,8 @@ const typeSchema = new mongoose.Schema({
     type_id: Number,
     service_type: String,
     description: String,
-    price: String
+    price: String,
+    type_img: String
 });
 
 

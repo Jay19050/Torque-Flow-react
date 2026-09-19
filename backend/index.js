@@ -1,6 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const multer = require("multer");
+const path = require("path");
 
 const app = express();
 
@@ -25,6 +27,18 @@ const Booking = require("./db/booking");
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded(({ extended: false })));
+app.use("/type_img", express.static(path.join(__dirname, "public/type_img")));
+
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, path.join(__dirname, "public/type_img"));
+    },
+    filename: function (req, file, cb) {
+        const ext = path.extname(file.originalname);
+        cb(null, "TI" + Date.now() + ext);
+    }
+});
+const upload = multer({ storage });
 
 
 
@@ -139,7 +153,7 @@ app.post("/service_center_regis", async function (req, res) {
     }
 });
 
-app.post("/add_type", async function (req, res) {
+app.post("/add_type", upload.single("imgpath"), async function (req, res) {
 
         const result2 = await Type.find()
             .sort({ type_id: -1 })
@@ -159,6 +173,7 @@ app.post("/add_type", async function (req, res) {
             service_type: req.body.type,
             description: req.body.desc,
             price: req.body.price,
+            type_img: req.file ? req.file.filename : ""
         });
 
         let result3 = await ob1.save();
@@ -185,8 +200,16 @@ app.get("/fetch_single_type/:tid",async function(req,res){
     res.send(result);
 })
 
-app.post("/update_type/:tid",async function(req,res){
-    const result = await Type.updateOne({type_id: parseInt(req.params.tid)},{$set: {service_type: req.body.type,description: req.body.desc, price: req.body.price}});
+app.put("/update_type/:tid", upload.single("imgpath"), async function(req,res){
+    const updateData = {
+        service_type: req.body.type,
+        description: req.body.desc,
+        price: req.body.price
+    };
+    if (req.file) {
+        updateData.type_img = req.file.filename;
+    }
+    const result = await Type.updateOne({type_id: parseInt(req.params.tid)},{$set: updateData});
     res.send(result);
 })
 
